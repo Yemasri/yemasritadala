@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Large Executables & Downloads
+backend/cloudflared.exe
+*.exe
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Environment and logs
+.env
+.env.local
+*.log
+backend/tunnel_url.txt
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+
+# Keep prebuilt distribution for zero-build immediate deployment
+!frontend/dist/

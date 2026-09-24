@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmacoVigil - Interactive Simulator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .pulse-ring {
+      animation: pulse-ring 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased p-4 md:p-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Top Header & Clinical Scenario Selector -->
+    <header class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-500/50 flex items-center justify-center text-teal-400 font-black text-2xl">
+          PV
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl font-black tracking-tight text-white">PharmacoVigil</h1>
+            <span class="bg-teal-500/20 text-teal-300 text-xs font-bold px-2 py-0.5 rounded-full border border-teal-500/30">Temporal CDS v1.0</span>
+          </div>
+          <p class="text-xs text-slate-400">Longitudinal Adverse Multi-Drug Interaction & Micro-Symptom Predictor</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 w-full md:w-auto">
+        <span class="text-xs font-semibold text-slate-400 whitespace-nowrap">Active Scenario:</span>
+        <select id="scenarioSelect" onchange="switchScenario(this.value)" class="w-full md:w-80 bg-slate-900 border border-slate-700 text-teal-300 font-semibold text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-teal-500">
+          <option value="triple_whammy">Eleanor Vance (68y) - The Triple Whammy AKI</option>
+          <option value="serotonin">David Miller (42y) - Serotonin Syndrome Triad</option>
+          <option value="qt">Margaret Chen (74y) - QTc Prolongation Cascade</option>
+          <option value="clean">Robert King (55y) - Clean Baseline (Low Risk)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Patient Context Banner -->
+    <div id="patientBanner" class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="patientName" class="font-bold text-white text-base">Eleanor Vance, 68 yrs</span>
+          <span class="text-slate-500">•</span>
+          <span id="patientProfile" class="text-slate-300 text-sm">Hypertension, Osteoarthritis flare, Hyperlipidemia</span>
+        </div>
+        <p id="patientHighlight" class="text-xs text-amber-400 font-medium mt-1">Alert: Lisinopril + HCTZ + Ibuprofen (3-Drug Renal Triad) + CYP3A4 Statin Overlap</p>
+      </div>
+      <div id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40 whitespace-nowrap">
+        CRITICAL RISK (92/100)
+      </div>
+    </div>
+
+    <!-- Main Grid: Left Column (Risk & Visualizer) / Right Column (Meds & Insights) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- LEFT COLUMN: Risk Score Gauge, 3+ Cluster Matrix, 24h Overlap Dial -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Risk Gauge Card -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-lg text-center relative overflow-hidden">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Composite Temporal Risk Index</h2>
+          <div class="relative w-48 h-32 mx-auto flex items-end justify-center">
+            <canvas id="gaugeCanvas" width="200" height="130" class="absolute inset-0"></canvas>
+            <div class="mb-2">
+              <span id="scoreDisplay" class="text-5xl font-black text-rose-500 tracking-tighter">92</span>
+              <span class="text-xs block font-bold text-slate-500">/ 100 RISK</span>
+            </div>
+          </div>
+          <div id="riskTierText" class="mt-2 text-sm font-extrabold text-rose-400 uppercase tracking-wide">
+            Critical 3+ Drug Cascade
+          </div>
+          <p id="riskDescription" class="text-xs text-slate-300 mt-2 px-4 leading-relaxed">
+            Severe renal hypoperfusion risk due to concurrent ACE-I, Diuretic, and NSAID administration.
+          </p>
+        </div>
+
+        <!-- 3+ Multi-Drug Cluster Matrix Canvas (USP) -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-2.5 h-2.5 rounded-full bg-teal-400"></div>
+              <h3 class="text-sm font-bold text-white">3+ Drug Cluster Visualizer</h3>
+            </div>
+            <span id="triadFlagBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">
+              3-DRUG TRIAD DETECTED
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">
+            Pairwise checkers miss 3-way synergies. The highlighted polygon shows real-time multi-drug interaction nodes.
+          </p>
+
+          <div class="relative bg-slate-900 rounded-xl p-2 border border-slate-700/60 flex items-center justify-center">
+            <canvas id="clusterCanvas" width="340" height="240"></canvas>
+          </div>
+        </div>
+
+        <!-- 24-Hour Continuous Serum Concentration Curves -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="text-sm font-bold text-white">24h Serum Concentration Curves</h3>
+            <span class="text-[10px] font-bold text-rose-400 bg-rose-900/30 px-2 py-0.5 rounded border border-rose-700/50">Toxic Ceiling: 1.6x</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">One-compartment PK curves. Clearance inhibition elevates steady-state levels above toxic limit.</p>
+          <div class="bg-slate-900 rounded-xl p-2 border border-slate-700/60">
+            <canvas id="pkCanvas" width="340" height="150"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Timeline, Active Meds Toggle, Dual View Insight, Doctor Card -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- 24-Hour Administration & Metabolic Overlap Ribbon -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">24-Hour Administration & Clearance Ribbon</h3>
+              <p class="text-xs text-slate-400">Shows daily time points and half-life systemic persistence span</p>
+            </div>
+            <div id="overlapBadge" class="bg-teal-500/20 text-teal-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-teal-500/30">
+              14.5h Co-Exposure
+            </div>
+          </div>
+
+          <!-- 24-Hour Bar -->
+          <div class="grid grid-cols-4 text-center text-[10px] text-slate-400 font-semibold mb-1 bg-slate-900/60 py-1 rounded-lg">
+            <div>Night (00:00 - 06:00)</div>
+            <div>Morning (06:00 - 12:00)</div>
+            <div>Afternoon (12:00 - 18:00)</div>
+            <div>Evening (18:00 - 24:00)</div>
+          </div>
+
+          <!-- Dynamic Medication Tracks -->
+          <div id="timelineTracks" class="space-y-2 mt-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Active Medications List with Real-Time Toggle Switches -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-sm font-bold text-white">Active Regimen & Interventions</h3>
+            <span class="text-xs text-teal-400 font-semibold">Toggle switch to simulate pausing a drug</span>
+          </div>
+          <div id="medicationsList" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Dual-Mode Clinical Insight: Patient Reassurance vs Clinician PK -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-sm font-bold text-white">Pharmacological Insight Engine</h3>
+            <!-- Mode Switcher -->
+            <div class="bg-slate-900 p-1 rounded-xl flex border border-slate-700">
+              <button id="patientModeBtn" onclick="setInsightMode('patient')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-500 text-white transition">
+                Patient Reassurance
+              </button>
+              <button id="clinicianModeBtn" onclick="setInsightMode('clinician')" class="text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+                Clinician PK
+              </button>
+            </div>
+          </div>
+
+          <div id="insightContent" class="space-y-4">
+            <!-- Dynamic Content -->
+          </div>
+        </div>
+
+        <!-- Printable / Shareable Clinician Summary Card -->
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg">
+          <div class="flex justify-between items-center mb-3">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <h3 class="text-sm font-bold text-white">Shareable Doctor CDS Summary</h3>
+            </div>
+            <button onclick="copySummaryText()" class="text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+              <span>Copy Medical Note</span>
+            </button>
+          </div>
+
+          <div id="reportSummaryBox" class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-xs font-mono text-slate-300 leading-relaxed max-h-48 overflow-y-auto">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const scenarios = {
+      triple_whammy: {
+        patientName: 'Eleanor Vance',
+        age: 68,
+        profile: 'Hypertension, Osteoarthritis flare, Hyperlipidemia',
+        highlight: 'Critical 3-Drug Triad: Lisinopril + HCTZ + Ibuprofen (The Triple Whammy) + CYP3A4 Statin Overlap',
+        meds: [
+          { id: 'lisinopril', name: 'Lisinopril', brand: 'Prinivil', dose: '20 mg', times: ['08:00'], halfLife: 12, class: 'ACE Inhibitor', cyp: 'Renal', color: '#0284C7', active: true },
+          { id: 'hctz', name: 'Hydrochlorothiazide', brand: 'Microzide', dose: '25 mg', times: ['08:00'], halfLife: 9.5, class: 'Diuretic', cyp: 'Renal', color: '#0D9488', active: true },
+          { id: 'ibuprofen', name: 'Ibuprofen', brand: 'Advil', dose: '400 mg', times: ['09:00', '14:00', '20:00'], halfLife: 2.5, class: 'NSAID', cyp: 'CYP2C9', color: '#E11D48', active: true },
+          { id: 'atorvastatin', name: 'Atorvastatin', brand: 'Lipitor', dose: '40 mg', times: ['21:00'], halfLife: 14, class: 'Statin', cyp: 'CYP3A4 Substrate', color: '#8B5CF6', active: true },
+          { id: 'diltiazem', name: 'Diltiazem', brand: 'Cardizem', dose: '120 mg', times: ['08:00', '20:00'], halfLife: 4.5, class: 'CCB', cyp: 'CYP3A4 Inhibitor', color: '#F59E0B', active: true },
+        ],
+        symptoms: ['Dizziness (6/10) on Day 3', 'Ankle Edema (5/10) on Day 4', 'Muscle Aches (4/10) on Day 5'],
+      },
+      serotonin: {
+        patientName: 'David Miller',
+        age: 42,
+        profile: 'Major Depressive Disorder, Chronic Lumbar Pain, Acute Cough',
+        highlight: 'High Risk 3-Drug Serotonergic Cascade: Sertraline + Tramadol + Dextromethorphan',
+        meds: [
+          { id: 'sertraline', name: 'Sertraline', brand: 'Zoloft', dose: '100 mg', times: ['08:00'], halfLife: 26, class: 'SSRI', cyp: 'CYP2D6', color: '#0284C7', active: true },
+          { id: 'tramadol', name: 'Tramadol', brand: 'Ultram', dose: '50 mg', times: ['12:00', '18:00'], halfLife: 6.3, class: 'Opioid Analgesic', cyp: 'CYP2D6', color: '#E11D48', active: true },
+          { id: 'dextromethorphan', name: 'Dextromethorphan', brand: 'Robitussin', dose: '30 mg', times: ['10:00', '21:00'], halfLife: 4.0, class: 'Cough / 5HT', cyp: 'CYP2D6', color: '#F59E0B', active: true },
+        ],
+        symptoms: ['Shakiness/Tremor (7/10)', 'Racing Heart (6/10)'],
+      },
+      qt: {
+        patientName: 'Margaret Chen',
+        age: 74,
+        profile: 'Atrial Fibrillation, Generalized Anxiety, Acute Sinusitis',
+        highlight: 'Additive QTc Prolongation Risk: Citalopram + Azithromycin + Amiodarone',
+        meds: [
+          { id: 'citalopram', name: 'Citalopram', brand: 'Celexa', dose: '40 mg', times: ['08:00'], halfLife: 35, class: 'SSRI', cyp: 'CYP2C19', color: '#0284C7', active: true },
+          { id: 'azithromycin', name: 'Azithromycin', brand: 'Z-Pak', dose: '500 mg', times: ['09:00'], halfLife: 68, class: 'Macrolide', cyp: 'CYP3A4', color: '#E11D48', active: true },
+          { id: 'amiodarone', name: 'Amiodarone', brand: 'Cordarone', dose: '200 mg', times: ['20:00'], halfLife: 1300, class: 'Antiarrhythmic', cyp: 'CYP3A4/2D6', color: '#F59E0B', active: true },
+        ],
+        symptoms: ['Heart Fluttering (7/10)', 'Lightheadedness (5/10)'],
+      },
+      clean: {
+        patientName: 'Robert King',
+        age: 55,
+        profile: 'Type 2 Diabetes, Mild Hypertension (Stable)',
+        highlight: 'Clean Baseline Profile: Safe, non-overlapping clearance pathways',
+        meds: [
+          { id: 'metformin', name: 'Metformin', brand: 'Glucophage', dose: '500 mg', times: ['08:00', '20:00'], halfLife: 6.2, class: 'Biguanide', cyp: 'Renal', color: '#0D9488', active: true },
+          { id: 'amlodipine', name: 'Amlodipine', brand: 'Norvasc', dose: '5 mg', times: ['08:00'], halfLife: 35, class: 'CCB', cyp: 'CYP3A4', color: '#0284C7', active: true },
+          { id: 'vitd', name: 'Vitamin D3', brand: 'Cholecalciferol', dose: '1000 IU', times: ['08:00'], halfLife: 360, class: 'Supplement', cyp: 'Hepatic', color: '#10B981', active: true },
+        ],
+        symptoms: [],
+      }
+    };
+
+    let currentKey = 'triple_whammy';
+    let currentScenario = JSON.parse(JSON.stringify(scenarios[currentKey]));
+    let currentInsightMode = 'patient';
+
+    function switchScenario(key) {
+      currentKey = key;
+      currentScenario = JSON.parse(JSON.stringify(scenarios[key]));
+      renderAll();
+    }
+
+    function toggleMed(medId) {
+      const med = currentScenario.meds.find(m => m.id === medId);
+      if (med) {
+        med.active = !med.active;
+        renderAll();
+      }
+    }
+
+    function setInsightMode(mode) {
+      currentInsightMode = mode;
+      document.getElementById('patientModeBtn').className = mode === 'patient'
+        ? 'text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-500 text-white transition'
+        : 'text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
+      document.getElementById('clinicianModeBtn').className = mode === 'clinician'
+        ? 'text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-500 text-white transition'
+        : 'text-xs font-bold px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
+      renderInsights();
+    }
+
+    function computeRisk() {
+      const active = currentScenario.meds.filter(m => m.active);
+      const hasLisinopril = active.some(m => m.name === 'Lisinopril');
+      const hasHctz = active.some(m => m.name === 'Hydrochlorothiazide');
+      const hasIbuprofen = active.some(m => m.name === 'Ibuprofen');
+
+      const isTripleWhammy = hasLisinopril && hasHctz && hasIbuprofen;
+
+      const hasSertraline = active.some(m => m.name === 'Sertraline');
+      const hasTramadol = active.some(m => m.name === 'Tramadol');
+      const hasDxm = active.some(m => m.name === 'Dextromethorphan');
+      const isSerotonin = hasSertraline && hasTramadol && hasDxm;
+
+      const hasCitalopram = active.some(m => m.name === 'Citalopram');
+      const hasAzi = active.some(m => m.name === 'Azithromycin');
+      const hasAmio = active.some(m => m.name === 'Amiodarone');
+      const isQt = hasCitalopram && hasAzi && hasAmio;
+
+      if (isTripleWhammy) {
+        return { score: 92, tier: 'Critical', triad: true, title: 'The "Triple Whammy" Acute Kidney Injury Triad', color: '#EF4444' };
+      }
+      if (isSerotonin) {
+        return { score: 90, tier: 'Critical', triad: true, title: 'Multi-Agent Serotonin Syndrome Cascade', color: '#EF4444' };
+      }
+      if (isQt) {
+        return { score: 88, tier: 'High', triad: true, title: 'Additive hERG Blockade & QTc Prolongation', color: '#F59E0B' };
+      }
+
+      if ((hasLisinopril && hasHctz) || (hasLisinopril && hasIbuprofen)) {
+        return { score: 48, tier: 'Moderate', triad: false, title: 'Dual Antihypertensive / NSAID Overlap', color: '#F59E0B' };
+      }
+
+      if (active.length >= 2) {
+        return { score: 28, tier: 'Low', triad: false, title: 'Standard Polypharmacy Regimen', color: '#10B981' };
+      }
+      return { score: 14, tier: 'Minimal', triad: false, title: 'Low Interaction Profile', color: '#10B981' };
+    }
+
+    function renderAll() {
+      document.getElementById('patientName').innerText = `${currentScenario.patientName}, ${currentScenario.age} yrs`;
+      document.getElementById('patientProfile').innerText = currentScenario.profile;
+      document.getElementById('patientHighlight').innerText = currentScenario.highlight;
+
+      const risk = computeRisk();
+      document.getElementById('scoreDisplay').innerText = risk.score;
+      document.getElementById('scoreDisplay').style.color = risk.color;
+      document.getElementById('riskTierText').innerText = `${risk.tier} Risk Tier - ${risk.title}`;
+      document.getElementById('riskTierText').style.color = risk.color;
+      document.getElementById('statusBadge').innerText = `${risk.tier.toUpperCase()} RISK (${risk.score}/100)`;
+      document.getElementById('statusBadge').style.borderColor = risk.color;
+      document.getElementById('statusBadge').style.color = risk.color;
+
+      document.getElementById('triadFlagBadge').style.display = risk.triad ? 'inline-block' : 'none';
+
+      renderGauge(risk.score, risk.color);
+      renderClusterCanvas(risk.triad);
+      renderPkCanvas(risk.score > 70);
+      renderTimelineTracks();
+      renderMedsList();
+      renderInsights();
+      renderSummaryReport(risk);
+    }
+
+    function renderGauge(score, color) {
+      const canvas = document.getElementById('gaugeCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height - 15;
+      const r = 75;
+      const startAngle = Math.PI * 0.85;
+      const totalAngle = Math.PI * 1.30;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, startAngle, startAngle + totalAngle);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, startAngle, startAngle + (totalAngle * (score / 100)));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    function renderClusterCanvas(hasTriad) {
+      const canvas = document.getElementById('clusterCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const active = currentScenario.meds.filter(m => m.active);
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = 85;
+
+      const positions = [];
+      for (let i = 0; i < active.length; i++) {
+        const angle = (i * 2 * Math.PI / active.length) - (Math.PI / 2);
+        positions.push({
+          x: cx + r * Math.cos(angle),
+          y: cy + r * Math.sin(angle),
+          med: active[i]
+        });
+      }
+
+      if (hasTriad && positions.length >= 3) {
+        ctx.beginPath();
+        ctx.moveTo(positions[0].x, positions[0].y);
+        ctx.lineTo(positions[1].x, positions[1].y);
+        ctx.lineTo(positions[2].x, positions[2].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.8)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < positions.length; i++) {
+        for (let j = i + 1; j < positions.length; j++) {
+          ctx.beginPath();
+          ctx.moveTo(positions[i].x, positions[i].y);
+          ctx.lineTo(positions[j].x, positions[j].y);
+          ctx.strokeStyle = hasTriad && (i < 3 && j < 3) ? '#EF4444' : '#475569';
+          ctx.lineWidth = hasTriad && (i < 3 && j < 3) ? 2 : 1;
+          ctx.stroke();
+        }
+      }
+
+      for (const p of positions) {
+        if (hasTriad) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.2)';
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
+        ctx.fillStyle = p.med.color;
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.med.name.substring(0, 2).toUpperCase(), p.x, p.y);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '10px sans-serif';
+        const labelY = p.y > cy ? p.y + 18 : p.y - 18;
+        ctx.fillText(p.med.name, p.x, labelY);
+      }
+    }
+
+    function renderPkCanvas(isToxic) {
+      const canvas = document.getElementById('pkCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const h = canvas.height - 20;
+      const w = canvas.width;
+
+      const toxicY = h * (1 - 1.6 / 2.2);
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(0, toxicY);
+      ctx.lineTo(w, toxicY);
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#EF4444';
+      ctx.font = '9px monospace';
+      ctx.fillText('TOXIC CEILING (1.6x)', 10, toxicY - 4);
+
+      const active = currentScenario.meds.filter(m => m.active);
+      for (const med of active) {
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.7);
+
+        for (let x = 0; x <= w; x += 10) {
+          const t = (x / w) * 24;
+          const peak = 10;
+          const diff = (t - peak + 24) % 24;
+          const curve = Math.exp(-0.15 * diff) * (isToxic ? 1.9 : 1.1);
+          const y = h * (1 - Math.min(2.1, curve) / 2.2);
+          ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle = med.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '9px monospace';
+      ctx.fillText('0h', 5, canvas.height - 4);
+      ctx.fillText('6h', w * 0.25, canvas.height - 4);
+      ctx.fillText('12h', w * 0.5, canvas.height - 4);
+      ctx.fillText('18h', w * 0.75, canvas.height - 4);
+      ctx.fillText('24h', w - 20, canvas.height - 4);
+    }
+
+    function renderTimelineTracks() {
+      const container = document.getElementById('timelineTracks');
+      container.innerHTML = '';
+
+      for (const med of currentScenario.meds) {
+        const div = document.createElement('div');
+        div.className = `p-2 rounded-xl border flex items-center justify-between text-xs ${med.active ? 'bg-slate-900/60 border-slate-700' : 'bg-slate-900/20 border-slate-800 opacity-40'}`;
+
+        div.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${med.color}"></span>
+            <span class="font-bold text-slate-200">${med.name} (${med.dose})</span>
+            <span class="text-slate-500 font-mono">[${med.times.join(', ')}]</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] bg-slate-800 text-teal-400 px-2 py-0.5 rounded border border-slate-700">t½: ${med.halfLife}h</span>
+            <span class="text-[10px] bg-amber-900/30 text-amber-300 px-1.5 py-0.5 rounded">${med.cyp}</span>
+          </div>
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    function renderMedsList() {
+      const container = document.getElementById('medicationsList');
+      container.innerHTML = '';
+
+      for (const med of currentScenario.meds) {
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-xl border transition ${med.active ? 'bg-slate-900 border-slate-700' : 'bg-slate-900/40 border-slate-800 opacity-60'}`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full" style="background:${med.color}"></span>
+              <div>
+                <div class="font-bold text-sm text-slate-100">${med.brand} (${med.name}) <span class="text-xs text-teal-400 font-mono">${med.dose}</span></div>
+                <div class="text-xs text-slate-400">${med.class} • Sched: ${med.times.join(', ')}</div>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" ${med.active ? 'checked' : ''} onchange="toggleMed('${med.id}')" class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-500"></div>
+            </label>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    function renderInsights() {
+      const container = document.getElementById('insightContent');
+      const risk = computeRisk();
+
+      if (currentInsightMode === 'patient') {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3">
+            <div class="flex items-center gap-2 text-teal-400 font-bold text-sm">
+              <span>🩺 What is happening in your body:</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              ${risk.triad ?
+                'Taking your blood pressure medicine (Lisinopril), water pill (HCTZ), and pain reliever (Ibuprofen) together significantly starves your kidneys of blood flow. Over consecutive days, fluid backs up and dizziness sets in.' :
+                'Your current active medication schedule allows normal liver and kidney clearance. No dangerous drug overlaps were detected.'
+              }
+            </p>
+            <div class="p-3 rounded-lg bg-teal-950/40 border border-teal-800 text-xs text-teal-200">
+              <strong>Patient Action:</strong> ${risk.triad ? 'Pause taking over-the-counter Ibuprofen immediately and consult your physician for a safer alternative like Paracetamol.' : 'Continue taking your medications on schedule as prescribed.'}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 font-mono text-xs text-slate-300">
+            <div class="text-amber-400 font-bold">PHARMACOKINETIC & HEMODYNAMIC MECHANISM:</div>
+            <p class="leading-relaxed text-slate-300">
+              ${risk.triad ?
+                'NSAID blocks afferent arteriolar prostacyclin synthesis; ACE-I blocks efferent arteriolar Angiotensin II vasoconstriction; Diuretic contracts intravascular plasma volume. Intraglomerular capillary pressure collapses precipitously.' :
+                'Normal hepatic CYP clearance and non-antagonistic renal tubular filtration dynamics.'
+              }
+            </p>
+            <div class="p-2.5 rounded bg-slate-950 border border-slate-800 text-slate-400">
+              <strong>Order Recs:</strong> Stat Serum Creatinine, BUN, Electrolytes (K+), 12-lead ECG. Discontinue NSAID.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderSummaryReport(risk) {
+      const box = document.getElementById('reportSummaryBox');
+      const activeMeds = currentScenario.meds.filter(m => m.active).map(m => `- ${m.name} (${m.brand}) ${m.dose} @ [${m.times.join(', ')}]`).join('\n');
+      const symps = currentScenario.symptoms.length > 0 ? currentScenario.symptoms.map(s => `• ${s}`).join('\n') : '• None reported.';
+
+      box.innerText = `=== PHARMACOVIGIL CDS CLINICAL SUMMARY ===
+Patient: ${currentScenario.patientName} (${currentScenario.age}y)
+Profile: ${currentScenario.profile}
+Risk Index: ${risk.score}/100 [${risk.tier.toUpperCase()}]
+Detected Triad: ${risk.title}
+
+ACTIVE MEDICATIONS:
+${activeMeds}
+
+CORRELATED MICRO-SYMPTOMS:
+${symps}
+
+CLINICAL RECOMMENDATION:
+${risk.triad ? 'Urgent renal panel. Discontinue NSAID therapy. Re-evaluate antihypertensive dosing.' : 'Maintain current therapy.'}
+Verification: Engine v1.0 Algorithmic Analysis`;
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById('reportSummaryBox').innerText;
+      navigator.clipboard.writeText(text);
+      alert('Clinical summary note copied to clipboard!');
+    }
+
+    window.onload = () => {
+      renderAll();
+    };
+  </script>
+</body>
+</html>

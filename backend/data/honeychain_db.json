@@ -1,0 +1,1714 @@
+{
+  "users": [
+    {
+      "id": "usr-01",
+      "name": "Ramesh Patel",
+      "email": "ramesh@honeychain.agri",
+      "role": "beekeeper",
+      "phone": "+91 98480 22334",
+      "created_at": "2026-01-15T09:00:00Z"
+    },
+    {
+      "id": "usr-02",
+      "name": "Dr. Arvind Sharma",
+      "email": "admin@kvic.gov.in",
+      "role": "kvic",
+      "phone": "+91 94140 55678",
+      "created_at": "2026-01-10T09:00:00Z"
+    },
+    {
+      "id": "usr-03",
+      "name": "Ananya Rao",
+      "email": "consumer@example.com",
+      "role": "consumer",
+      "phone": "+91 99887 11223",
+      "created_at": "2026-03-01T10:00:00Z"
+    },
+    {
+      "id": "usr-1790156251406",
+      "name": "Tadala Yemasri",
+      "email": "yemasritadala@gmail.com",
+      "password_hash": "dca18866f359de50e3493a1ae50fe32b:ac0a1c0e64c6c7d9a6192a9e0dde656a4a6bc149e8b30edf4e5670a5d28882e9a99251f866ba95a8a808905add6d94640b570c2968812ef86cb20d616427d7e1",
+      "role": "beekeeper",
+      "phone": "9390781923",
+      "created_at": "2026-09-23T09:37:31.494Z"
+    }
+  ],
+  "beekeepers": [
+    {
+      "id": "bk-01",
+      "user_id": "usr-01",
+      "beekeeper_code": "HC-BK-042",
+      "name": "Ramesh Patel",
+      "phone": "+91 98480 22334",
+      "email": "ramesh@honeychain.agri",
+      "cooperative_name": "Warangal Honey Farmers Producer Co-op",
+      "location": "Chennaraopet Village",
+      "district": "Warangal",
+      "state": "Telangana",
+      "total_hives": 18,
+      "kyc_status": "VERIFIED",
+      "joined_date": "2026-01-15"
+    },
+    {
+      "id": "bk-02",
+      "user_id": "usr-04",
+      "beekeeper_code": "HC-BK-089",
+      "name": "Sunita Devi",
+      "phone": "+91 98160 44211",
+      "email": "sunita@kangrabees.org",
+      "cooperative_name": "Kangra Mountain Bee Collective",
+      "location": "Palampur Valley",
+      "district": "Kangra",
+      "state": "Himachal Pradesh",
+      "total_hives": 14,
+      "kyc_status": "VERIFIED",
+      "joined_date": "2026-02-01"
+    },
+    {
+      "id": "bk-03",
+      "user_id": "usr-05",
+      "beekeeper_code": "HC-BK-015",
+      "name": "Gurpreet Singh",
+      "phone": "+91 98765 43210",
+      "email": "gurpreet@doabapure.in",
+      "cooperative_name": "Doaba Natural Apiaries",
+      "location": "Nakodar",
+      "district": "Jalandhar",
+      "state": "Punjab",
+      "total_hives": 24,
+      "kyc_status": "VERIFIED",
+      "joined_date": "2026-02-18"
+    },
+    {
+      "id": "bk-1790156251494",
+      "user_id": "usr-1790156251406",
+      "beekeeper_code": "HC-BK-738",
+      "name": "Tadala Yemasri",
+      "phone": "9390781923",
+      "email": "yemasritadala@gmail.com",
+      "cooperative_name": "Warangal Beekeepers Self-Help Group",
+      "location": "Apiary Zone 1",
+      "district": "Warangal",
+      "state": "Telangana",
+      "total_hives": 12,
+      "kyc_status": "VERIFIED",
+      "joined_date": "2026-09-23"
+    }
+  ],
+  "hives": [
+    {
+      "id": "h-01",
+      "hive_code": "H-001",
+      "beekeeper_id": "bk-01",
+      "name": "Golden Valley Hive #1",
+      "location_name": "Warangal Apiary Sector A",
+      "district": "Warangal",
+      "state": "Telangana",
+      "latitude": 17.9784,
+      "longitude": 79.5941,
+      "installation_date": "2026-02-10",
+      "status": "ACTIVE",
+      "health_status": "GOOD",
+      "device_id": "ESP32-HC-0922",
+      "honey_capacity_kg": 45,
+      "current_weight_kg": 42.31,
+      "current_temp_c": 32.9,
+      "current_humidity_pct": 64.3,
+      "current_bee_activity": 31,
+      "current_sound_db": 62.4,
+      "last_updated": "2026-09-24T05:45:13.154Z"
+    },
+    {
+      "id": "h-02",
+      "hive_code": "H-002",
+      "beekeeper_id": "bk-01",
+      "name": "Mustard Blossom Unit #2",
+      "location_name": "Warangal Apiary Sector B",
+      "district": "Warangal",
+      "state": "Telangana",
+      "latitude": 17.981,
+      "longitude": 79.598,
+      "installation_date": "2026-02-12",
+      "status": "ACTIVE",
+      "health_status": "GOOD",
+      "device_id": "ESP32-HC-0923",
+      "honey_capacity_kg": 50,
+      "current_weight_kg": 45.74,
+      "current_temp_c": 33.7,
+      "current_humidity_pct": 60.4,
+      "current_bee_activity": 31,
+      "current_sound_db": 65.1,
+      "last_updated": "2026-09-24T05:44:53.129Z"
+    },
+    {
+      "id": "h-03",
+      "hive_code": "H-003",
+      "beekeeper_id": "bk-01",
+      "name": "Flora Ridge Hive #3",
+      "location_name": "Warangal Apiary Sector C",
+      "district": "Warangal",
+      "state": "Telangana",
+      "latitude": 17.975,
+      "longitude": 79.591,
+      "installation_date": "2026-02-20",
+      "status": "ACTIVE",
+      "health_status": "WARNING",
+      "device_id": "ESP32-HC-0924",
+      "honey_capacity_kg": 45,
+      "current_weight_kg": 35.18,
+      "current_temp_c": 33.9,
+      "current_humidity_pct": 67.7,
+      "current_bee_activity": 31,
+      "current_sound_db": 74,
+      "last_updated": "2026-09-24T05:44:58.133Z"
+    },
+    {
+      "id": "h-04",
+      "hive_code": "H-004",
+      "beekeeper_id": "bk-02",
+      "name": "Pine Valley Colony #4",
+      "location_name": "Palampur Slopes",
+      "district": "Kangra",
+      "state": "Himachal Pradesh",
+      "latitude": 32.1109,
+      "longitude": 76.5363,
+      "installation_date": "2026-03-01",
+      "status": "ACTIVE",
+      "health_status": "GOOD",
+      "device_id": "ESP32-HC-0925",
+      "honey_capacity_kg": 40,
+      "current_weight_kg": 40.19,
+      "current_temp_c": 31.4,
+      "current_humidity_pct": 67.2,
+      "current_bee_activity": 35,
+      "current_sound_db": 59.8,
+      "last_updated": "2026-09-24T05:45:03.137Z"
+    },
+    {
+      "id": "h-1790156251494",
+      "hive_code": "H-005",
+      "beekeeper_id": "bk-1790156251494",
+      "name": "Tadala Yemasri's Hive #1",
+      "location_name": "Warangal, Telangana",
+      "district": "Warangal",
+      "state": "Telangana",
+      "latitude": 17.979003207666704,
+      "longitude": 79.61337245968008,
+      "installation_date": "2026-09-23",
+      "status": "ACTIVE",
+      "health_status": "GOOD",
+      "device_id": "ESP32-HC-1193",
+      "honey_capacity_kg": 45,
+      "current_weight_kg": 39.18,
+      "current_temp_c": 33,
+      "current_humidity_pct": 63.8,
+      "current_bee_activity": 30,
+      "current_sound_db": 61,
+      "last_updated": "2026-09-24T05:45:08.152Z"
+    }
+  ],
+  "iot_devices": [
+    {
+      "id": "dev-01",
+      "device_serial": "ESP32-HC-0922",
+      "hive_id": "h-01",
+      "firmware_version": "v1.4.2-prod",
+      "battery_level": 94,
+      "signal_strength_dbm": -58,
+      "is_online": true,
+      "last_ping": "2026-09-22T13:21:04.340Z"
+    },
+    {
+      "id": "dev-02",
+      "device_serial": "ESP32-HC-0923",
+      "hive_id": "h-02",
+      "firmware_version": "v1.4.2-prod",
+      "battery_level": 88,
+      "signal_strength_dbm": -64,
+      "is_online": true,
+      "last_ping": "2026-09-22T13:21:04.340Z"
+    },
+    {
+      "id": "dev-03",
+      "device_serial": "ESP32-HC-0924",
+      "hive_id": "h-03",
+      "firmware_version": "v1.4.1-prod",
+      "battery_level": 42,
+      "signal_strength_dbm": -78,
+      "is_online": true,
+      "last_ping": "2026-09-22T13:21:04.340Z"
+    },
+    {
+      "id": "dev-04",
+      "device_serial": "ESP32-HC-0925",
+      "hive_id": "h-04",
+      "firmware_version": "v1.4.2-prod",
+      "battery_level": 91,
+      "signal_strength_dbm": -60,
+      "is_online": true,
+      "last_ping": "2026-09-22T13:21:04.340Z"
+    }
+  ],
+  "sensor_readings": [
+    {
+      "hive_id": "h-02",
+      "time_label": "11:06:23 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 61.3,
+      "weight_kg": 45.57,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:06:28 am",
+      "temperature_c": 33.8,
+      "humidity_pct": 67.3,
+      "weight_kg": 34.95,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:06:33 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.5,
+      "weight_kg": 39.87,
+      "bee_activity": 31,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:06:38 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64.1,
+      "weight_kg": 39.01,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:06:43 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 64.5,
+      "weight_kg": 42.08,
+      "bee_activity": 32,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:06:48 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 61.2,
+      "weight_kg": 45.59,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:06:53 am",
+      "temperature_c": 33.8,
+      "humidity_pct": 67.4,
+      "weight_kg": 34.94,
+      "bee_activity": 31,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:06:58 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.6,
+      "weight_kg": 39.89,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:07:03 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64.3,
+      "weight_kg": 39.03,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:07:08 am",
+      "temperature_c": 32.5,
+      "humidity_pct": 64.7,
+      "weight_kg": 42.07,
+      "bee_activity": 33,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:07:47 am",
+      "temperature_c": 33.3,
+      "humidity_pct": 61.4,
+      "weight_kg": 45.61,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:07:52 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 67.7,
+      "weight_kg": 34.96,
+      "bee_activity": 32,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:07:57 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.7,
+      "weight_kg": 39.91,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:08:02 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64.4,
+      "weight_kg": 39.05,
+      "bee_activity": 31,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:08:07 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 64.6,
+      "weight_kg": 42.09,
+      "bee_activity": 34,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:08:12 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 61.3,
+      "weight_kg": 45.6,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:08:17 am",
+      "temperature_c": 33.8,
+      "humidity_pct": 67.6,
+      "weight_kg": 34.98,
+      "bee_activity": 32,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:08:22 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.6,
+      "weight_kg": 39.9,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:08:27 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64,
+      "weight_kg": 39.07,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:08:32 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 64.3,
+      "weight_kg": 42.11,
+      "bee_activity": 32,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:08:37 am",
+      "temperature_c": 33.5,
+      "humidity_pct": 60.8,
+      "weight_kg": 45.59,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:08:42 am",
+      "temperature_c": 34,
+      "humidity_pct": 67.3,
+      "weight_kg": 35,
+      "bee_activity": 33,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:08:47 am",
+      "temperature_c": 31.5,
+      "humidity_pct": 67.3,
+      "weight_kg": 39.92,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:08:52 am",
+      "temperature_c": 33,
+      "humidity_pct": 63.6,
+      "weight_kg": 39.06,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:08:57 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64,
+      "weight_kg": 42.13,
+      "bee_activity": 31,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:09:02 am",
+      "temperature_c": 33.5,
+      "humidity_pct": 60.6,
+      "weight_kg": 45.58,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:09:07 am",
+      "temperature_c": 33.9,
+      "humidity_pct": 67.1,
+      "weight_kg": 35.02,
+      "bee_activity": 32,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:09:12 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.1,
+      "weight_kg": 39.94,
+      "bee_activity": 31,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:09:17 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 63.4,
+      "weight_kg": 39.08,
+      "bee_activity": 31,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:09:22 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 63.9,
+      "weight_kg": 42.12,
+      "bee_activity": 31,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:09:27 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 60.7,
+      "weight_kg": 45.57,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:09:32 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 67.3,
+      "weight_kg": 35.04,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:09:37 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.2,
+      "weight_kg": 39.96,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:09:42 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 63.7,
+      "weight_kg": 39.1,
+      "bee_activity": 31,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:09:47 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 64.2,
+      "weight_kg": 42.14,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:09:52 am",
+      "temperature_c": 33.3,
+      "humidity_pct": 61,
+      "weight_kg": 45.59,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:09:57 am",
+      "temperature_c": 33.6,
+      "humidity_pct": 67.7,
+      "weight_kg": 35.06,
+      "bee_activity": 31,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:10:02 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.6,
+      "weight_kg": 39.98,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:10:07 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64,
+      "weight_kg": 39.12,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:10:12 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64.6,
+      "weight_kg": 42.16,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:10:17 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 61.3,
+      "weight_kg": 45.61,
+      "bee_activity": 31,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:10:22 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 68,
+      "weight_kg": 35.08,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:10:27 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.9,
+      "weight_kg": 40,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:10:32 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64.1,
+      "weight_kg": 39.11,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:10:37 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64.6,
+      "weight_kg": 42.18,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:10:42 am",
+      "temperature_c": 33.6,
+      "humidity_pct": 61.4,
+      "weight_kg": 45.63,
+      "bee_activity": 32,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:10:47 am",
+      "temperature_c": 33.9,
+      "humidity_pct": 68,
+      "weight_kg": 35.07,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:10:52 am",
+      "temperature_c": 31.5,
+      "humidity_pct": 67.8,
+      "weight_kg": 40.02,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:10:57 am",
+      "temperature_c": 33,
+      "humidity_pct": 63.8,
+      "weight_kg": 39.1,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:11:02 am",
+      "temperature_c": 33,
+      "humidity_pct": 64.4,
+      "weight_kg": 42.2,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:11:07 am",
+      "temperature_c": 33.6,
+      "humidity_pct": 61.1,
+      "weight_kg": 45.65,
+      "bee_activity": 32,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:11:12 am",
+      "temperature_c": 33.9,
+      "humidity_pct": 67.7,
+      "weight_kg": 35.09,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:11:17 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.4,
+      "weight_kg": 40.04,
+      "bee_activity": 30,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:11:22 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 63.5,
+      "weight_kg": 39.12,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:11:27 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 63.9,
+      "weight_kg": 42.22,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:11:32 am",
+      "temperature_c": 33.4,
+      "humidity_pct": 60.6,
+      "weight_kg": 45.64,
+      "bee_activity": 32,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:11:37 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 67.3,
+      "weight_kg": 35.11,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:11:42 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.1,
+      "weight_kg": 40.06,
+      "bee_activity": 31,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:11:47 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 63.3,
+      "weight_kg": 39.14,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:11:52 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 63.8,
+      "weight_kg": 42.24,
+      "bee_activity": 31,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:11:57 am",
+      "temperature_c": 33.3,
+      "humidity_pct": 60.5,
+      "weight_kg": 45.66,
+      "bee_activity": 33,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:12:02 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 67.4,
+      "weight_kg": 35.13,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:12:07 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.1,
+      "weight_kg": 40.08,
+      "bee_activity": 31,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:12:12 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 63.4,
+      "weight_kg": 39.13,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:12:17 am",
+      "temperature_c": 32.7,
+      "humidity_pct": 64,
+      "weight_kg": 42.23,
+      "bee_activity": 31,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:12:22 am",
+      "temperature_c": 33.5,
+      "humidity_pct": 60.8,
+      "weight_kg": 45.68,
+      "bee_activity": 33,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:12:27 am",
+      "temperature_c": 33.8,
+      "humidity_pct": 67.8,
+      "weight_kg": 35.15,
+      "bee_activity": 31,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:12:32 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.5,
+      "weight_kg": 40.07,
+      "bee_activity": 32,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:12:37 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 63.9,
+      "weight_kg": 39.12,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:12:42 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64.4,
+      "weight_kg": 42.22,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:12:47 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 61.1,
+      "weight_kg": 45.67,
+      "bee_activity": 34,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:12:52 am",
+      "temperature_c": 34,
+      "humidity_pct": 68.1,
+      "weight_kg": 35.14,
+      "bee_activity": 31,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:12:57 am",
+      "temperature_c": 31.5,
+      "humidity_pct": 67.8,
+      "weight_kg": 40.09,
+      "bee_activity": 33,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:13:02 am",
+      "temperature_c": 33,
+      "humidity_pct": 64.1,
+      "weight_kg": 39.11,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:13:07 am",
+      "temperature_c": 33,
+      "humidity_pct": 64.6,
+      "weight_kg": 42.24,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:13:12 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 61.3,
+      "weight_kg": 45.69,
+      "bee_activity": 32,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:13:17 am",
+      "temperature_c": 33.9,
+      "humidity_pct": 68.2,
+      "weight_kg": 35.13,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:13:23 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.7,
+      "weight_kg": 40.11,
+      "bee_activity": 31,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:13:28 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 64.1,
+      "weight_kg": 39.13,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:13:33 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 64.4,
+      "weight_kg": 42.23,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:13:38 am",
+      "temperature_c": 33.5,
+      "humidity_pct": 61,
+      "weight_kg": 45.71,
+      "bee_activity": 32,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:13:43 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 68,
+      "weight_kg": 35.15,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:13:48 am",
+      "temperature_c": 31.2,
+      "humidity_pct": 67.4,
+      "weight_kg": 40.13,
+      "bee_activity": 32,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:13:53 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 63.8,
+      "weight_kg": 39.15,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:13:58 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 64,
+      "weight_kg": 42.25,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:14:03 am",
+      "temperature_c": 33.3,
+      "humidity_pct": 60.5,
+      "weight_kg": 45.73,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:14:08 am",
+      "temperature_c": 33.6,
+      "humidity_pct": 67.7,
+      "weight_kg": 35.17,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:14:13 am",
+      "temperature_c": 31.1,
+      "humidity_pct": 67,
+      "weight_kg": 40.15,
+      "bee_activity": 33,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:14:18 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 63.4,
+      "weight_kg": 39.17,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:14:23 am",
+      "temperature_c": 32.6,
+      "humidity_pct": 63.8,
+      "weight_kg": 42.27,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:14:28 am",
+      "temperature_c": 33.5,
+      "humidity_pct": 60.3,
+      "weight_kg": 45.75,
+      "bee_activity": 30,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:14:33 am",
+      "temperature_c": 33.8,
+      "humidity_pct": 67.5,
+      "weight_kg": 35.16,
+      "bee_activity": 30,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:14:38 am",
+      "temperature_c": 31.3,
+      "humidity_pct": 66.9,
+      "weight_kg": 40.17,
+      "bee_activity": 34,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:14:43 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 63.4,
+      "weight_kg": 39.19,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:14:48 am",
+      "temperature_c": 32.8,
+      "humidity_pct": 64,
+      "weight_kg": 42.29,
+      "bee_activity": 30,
+      "sound_db": 62.4
+    },
+    {
+      "hive_id": "h-02",
+      "time_label": "11:14:53 am",
+      "temperature_c": 33.7,
+      "humidity_pct": 60.4,
+      "weight_kg": 45.74,
+      "bee_activity": 31,
+      "sound_db": 65.1
+    },
+    {
+      "hive_id": "h-03",
+      "time_label": "11:14:58 am",
+      "temperature_c": 33.9,
+      "humidity_pct": 67.7,
+      "weight_kg": 35.18,
+      "bee_activity": 31,
+      "sound_db": 74
+    },
+    {
+      "hive_id": "h-04",
+      "time_label": "11:15:03 am",
+      "temperature_c": 31.4,
+      "humidity_pct": 67.2,
+      "weight_kg": 40.19,
+      "bee_activity": 35,
+      "sound_db": 59.8
+    },
+    {
+      "hive_id": "h-1790156251494",
+      "time_label": "11:15:08 am",
+      "temperature_c": 33,
+      "humidity_pct": 63.8,
+      "weight_kg": 39.18,
+      "bee_activity": 30,
+      "sound_db": 61
+    },
+    {
+      "hive_id": "h-01",
+      "time_label": "11:15:13 am",
+      "temperature_c": 32.9,
+      "humidity_pct": 64.3,
+      "weight_kg": 42.31,
+      "bee_activity": 31,
+      "sound_db": 62.4
+    }
+  ],
+  "honey_batches": [
+    {
+      "id": "batch-04",
+      "batch_id": "HC-2026-0004",
+      "hive_id": "h-01",
+      "hive_code": "H-001",
+      "beekeeper_id": "bk-01",
+      "beekeeper_name": "Ramesh Patel",
+      "cooperative_name": "Warangal Honey Farmers Producer Co-op",
+      "honey_type": "Raw Mustard Floral Honey",
+      "harvest_date": "2026-09-24",
+      "harvest_location": "Warangal, Telangana, India",
+      "processing_location": "KVIC Certified Regional Processing Center, Warangal",
+      "quantity_kg": 25,
+      "processing_date": "2026-09-24",
+      "packaging_date": "2026-09-24",
+      "moisture_pct": 17.4,
+      "hmf_content": "11 mg/kg",
+      "purity_score": 99.5,
+      "status": "Blockchain Verified ✓",
+      "is_revoked": false,
+      "canonical_hash": "0xb3281555defae0b9a50ca3e240d346e1244264e3b04f8c73710e6c19449ea22e",
+      "blockchain_tx_hash": "0xd7539b2c11ece9288880d0d14da9969e86fed6568c2b20bda32718bc174423b5",
+      "block_number": 19842256
+    },
+    {
+      "id": "batch-01",
+      "batch_id": "HC-2026-0001",
+      "hive_id": "h-01",
+      "hive_code": "H-001",
+      "beekeeper_id": "bk-01",
+      "beekeeper_name": "Ramesh Patel",
+      "cooperative_name": "Warangal Honey Farmers Producer Co-op",
+      "honey_type": "Raw Mustard Floral Honey",
+      "harvest_date": "2026-09-22",
+      "harvest_location": "Warangal, Telangana, India",
+      "processing_location": "KVIC Certified Regional Honey Processing Center, Warangal",
+      "quantity_kg": 25,
+      "processing_date": "2026-09-22",
+      "packaging_date": "2026-09-22",
+      "moisture_pct": 17.2,
+      "hmf_content": "12 mg/kg",
+      "purity_score": 99.4,
+      "status": "Blockchain Verified ✓",
+      "is_revoked": false,
+      "canonical_hash": "0xde3e29bad0e38f63132f7413adc3f08e0d244f291bcd1a0040d9d7f447a61709",
+      "blockchain_tx_hash": "0x7a3f89d41c9b208e64512c1b827e4369a0e6712398547cb0184bdfc9192485c2",
+      "block_number": 19842104
+    },
+    {
+      "id": "batch-02",
+      "batch_id": "HC-2026-0002",
+      "hive_id": "h-02",
+      "hive_code": "H-002",
+      "beekeeper_id": "bk-01",
+      "beekeeper_name": "Ramesh Patel",
+      "cooperative_name": "Warangal Honey Farmers Producer Co-op",
+      "honey_type": "Wild Forest Multifloral Honey",
+      "harvest_date": "2026-09-18",
+      "harvest_location": "Warangal Forest Range, Telangana, India",
+      "processing_location": "KVIC Certified Processing Unit, Warangal",
+      "quantity_kg": 40,
+      "processing_date": "2026-09-19",
+      "packaging_date": "2026-09-20",
+      "moisture_pct": 18,
+      "hmf_content": "14 mg/kg",
+      "purity_score": 98.9,
+      "status": "Blockchain Verified ✓",
+      "is_revoked": false,
+      "canonical_hash": "0x79dbe230dd9d8bb5276b2f6cfc658796379a612f0df2cb0e58d3348767491a99",
+      "blockchain_tx_hash": "0x4b81c20e980315aa6f203847dbb281f6920401d812e3079b7654a10e82c5f189",
+      "block_number": 19841890
+    },
+    {
+      "id": "batch-03",
+      "batch_id": "HC-2026-0003",
+      "hive_id": "h-04",
+      "hive_code": "H-004",
+      "beekeeper_id": "bk-02",
+      "beekeeper_name": "Sunita Devi",
+      "cooperative_name": "Kangra Mountain Bee Collective",
+      "honey_type": "Himalayan Acacia Nectar Honey",
+      "harvest_date": "2026-09-10",
+      "harvest_location": "Palampur Slopes, Kangra, Himachal Pradesh, India",
+      "processing_location": "KVIC Himalayan Bio-Center, Palampur",
+      "quantity_kg": 15,
+      "processing_date": "2026-09-11",
+      "packaging_date": "2026-09-12",
+      "moisture_pct": 16.8,
+      "hmf_content": "9 mg/kg",
+      "purity_score": 99.8,
+      "status": "Blockchain Verified ✓",
+      "is_revoked": false,
+      "canonical_hash": "0xc7a61682895aee7226c31180bc686c8d78dcaab60365a2cf40c3d289799b21ea",
+      "blockchain_tx_hash": "0x9c10427b583f7a1188350624bd90e729a48b301c2941a87e5b128459df913c72",
+      "block_number": 19840912
+    }
+  ],
+  "blockchain_records": [
+    {
+      "batch_id": "HC-2026-0004",
+      "network": "Polygon Amoy Testnet (EVM)",
+      "contract_address": "0x892a014C363d256214227926eA3597cE8c31278C",
+      "tx_hash": "0xd7539b2c11ece9288880d0d14da9969e86fed6568c2b20bda32718bc174423b5",
+      "block_number": 19842256,
+      "timestamp": "2026-09-24T05:45:01.603Z",
+      "data_hash": "0xb3281555defae0b9a50ca3e240d346e1244264e3b04f8c73710e6c19449ea22e",
+      "verification_status": "VERIFIED ✓",
+      "explorer_url": "https://amoy.polygonscan.com/tx/0xd7539b2c11ece9288880d0d14da9969e86fed6568c2b20bda32718bc174423b5"
+    },
+    {
+      "batch_id": "HC-2026-0001",
+      "network": "Polygon Amoy Testnet (EVM)",
+      "contract_address": "0x892a014C363d256214227926eA3597cE8c31278C",
+      "tx_hash": "0x7a3f89d41c9b208e64512c1b827e4369a0e6712398547cb0184bdfc9192485c2",
+      "block_number": 19842104,
+      "timestamp": "2026-09-22T10:00:00Z",
+      "data_hash": "0xde3e29bad0e38f63132f7413adc3f08e0d244f291bcd1a0040d9d7f447a61709",
+      "verification_status": "VERIFIED ✓",
+      "explorer_url": "https://amoy.polygonscan.com/tx/0x7a3f89d41c9b208e64512c1b827e4369a0e6712398547cb0184bdfc9192485c2"
+    },
+    {
+      "batch_id": "HC-2026-0002",
+      "network": "Polygon Amoy Testnet (EVM)",
+      "contract_address": "0x892a014C363d256214227926eA3597cE8c31278C",
+      "tx_hash": "0x4b81c20e980315aa6f203847dbb281f6920401d812e3079b7654a10e82c5f189",
+      "block_number": 19841890,
+      "timestamp": "2026-09-20T10:00:00Z",
+      "data_hash": "0x79dbe230dd9d8bb5276b2f6cfc658796379a612f0df2cb0e58d3348767491a99",
+      "verification_status": "VERIFIED ✓",
+      "explorer_url": "https://amoy.polygonscan.com/tx/0x4b81c20e980315aa6f203847dbb281f6920401d812e3079b7654a10e82c5f189"
+    },
+    {
+      "batch_id": "HC-2026-0003",
+      "network": "Polygon Amoy Testnet (EVM)",
+      "contract_address": "0x892a014C363d256214227926eA3597cE8c31278C",
+      "tx_hash": "0x9c10427b583f7a1188350624bd90e729a48b301c2941a87e5b128459df913c72",
+      "block_number": 19840912,
+      "timestamp": "2026-09-12T10:00:00Z",
+      "data_hash": "0xc7a61682895aee7226c31180bc686c8d78dcaab60365a2cf40c3d289799b21ea",
+      "verification_status": "VERIFIED ✓",
+      "explorer_url": "https://amoy.polygonscan.com/tx/0x9c10427b583f7a1188350624bd90e729a48b301c2941a87e5b128459df913c72"
+    }
+  ],
+  "qr_codes": [
+    {
+      "batch_id": "HC-2026-0004",
+      "verification_url": "/verify/HC-2026-0004",
+      "created_at": "2026-09-24",
+      "scans_count": 0
+    },
+    {
+      "batch_id": "HC-2026-0001",
+      "verification_url": "/verify/HC-2026-0001",
+      "created_at": "2026-09-22",
+      "scans_count": 168
+    },
+    {
+      "batch_id": "HC-2026-0002",
+      "verification_url": "/verify/HC-2026-0002",
+      "created_at": "2026-09-20",
+      "scans_count": 142
+    },
+    {
+      "batch_id": "HC-2026-0003",
+      "verification_url": "/verify/HC-2026-0003",
+      "created_at": "2026-09-12",
+      "scans_count": 142
+    }
+  ],
+  "traceability_events": {
+    "HC-2026-0001": [
+      {
+        "stage": 1,
+        "title": "Bee Farm Registration",
+        "location": "Warangal, Telangana, India",
+        "entity": "Ramesh Patel (Warangal Honey Farmers Producer Co-op)",
+        "date": "2026-02-10",
+        "description": "Smart hive registered with tamper-resistant IoT monitoring unit and KVIC beekeeper authorization.",
+        "status": "COMPLETED",
+        "icon": "Home"
+      },
+      {
+        "stage": 2,
+        "title": "Hive Nectar Ripening",
+        "location": "H-001 Apiary Zone",
+        "entity": "Apis cerana indica colony",
+        "date": "2026-09-01 to 2026-09-22",
+        "description": "Continuous real-time telemetry verified brood temperature stability (31-34°C) and comb sealing.",
+        "status": "COMPLETED",
+        "icon": "Cpu"
+      },
+      {
+        "stage": 3,
+        "title": "Sustainable Honey Harvest",
+        "location": "Warangal, Telangana, India",
+        "entity": "Ramesh Patel",
+        "date": "2026-09-22",
+        "description": "Gentle extraction of 25 kg ripe honey leaving brood reserves intact.",
+        "status": "COMPLETED",
+        "icon": "Droplets"
+      },
+      {
+        "stage": 4,
+        "title": "Processing & Moisture Control",
+        "location": "KVIC Certified Regional Honey Processing Center, Warangal",
+        "entity": "KVIC Certified Processing Unit",
+        "date": "2026-09-22",
+        "description": "Laboratory analyzed: Moisture 17.2%, HMF 12 mg/kg, Purity 99.4%. No adulterants detected.",
+        "status": "COMPLETED",
+        "icon": "CheckCircle"
+      },
+      {
+        "stage": 5,
+        "title": "Packaging & QR Generation",
+        "location": "KVIC Certified Regional Honey Processing Center, Warangal",
+        "entity": "Honey Chain Packaging Facility",
+        "date": "2026-09-22",
+        "description": "Hermetically sealed food-grade glass jars stamped with cryptographic QR code.",
+        "status": "COMPLETED",
+        "icon": "QrCode"
+      },
+      {
+        "stage": 6,
+        "title": "Blockchain Immutable Record",
+        "location": "EVM Amoy Testnet",
+        "entity": "HoneyBatchRegistry Contract (0x892a...278C)",
+        "date": "2026-09-22",
+        "description": "Canonical SHA-256 hash committed to block #19842104. Hash: 0xde3e29bad0e38f63...",
+        "status": "COMPLETED",
+        "icon": "ShieldCheck"
+      },
+      {
+        "stage": 7,
+        "title": "Consumer Verification",
+        "location": "Consumer Verification Portal",
+        "entity": "Verified Consumer Node",
+        "date": "Instant Live Check",
+        "description": "Cryptographic hash match confirmed on decentralized ledger. 100% Genuine Certified Honey.",
+        "status": "VERIFIED",
+        "icon": "Sparkles"
+      }
+    ],
+    "HC-2026-0002": [
+      {
+        "stage": 1,
+        "title": "Bee Farm Registration",
+        "location": "Warangal Forest Range, Telangana, India",
+        "entity": "Ramesh Patel (Warangal Honey Farmers Producer Co-op)",
+        "date": "2026-02-10",
+        "description": "Smart hive registered with tamper-resistant IoT monitoring unit and KVIC beekeeper authorization.",
+        "status": "COMPLETED",
+        "icon": "Home"
+      },
+      {
+        "stage": 2,
+        "title": "Hive Nectar Ripening",
+        "location": "H-002 Apiary Zone",
+        "entity": "Apis cerana indica colony",
+        "date": "2026-09-01 to 2026-09-18",
+        "description": "Continuous real-time telemetry verified brood temperature stability (31-34°C) and comb sealing.",
+        "status": "COMPLETED",
+        "icon": "Cpu"
+      },
+      {
+        "stage": 3,
+        "title": "Sustainable Honey Harvest",
+        "location": "Warangal Forest Range, Telangana, India",
+        "entity": "Ramesh Patel",
+        "date": "2026-09-18",
+        "description": "Gentle extraction of 40 kg ripe honey leaving brood reserves intact.",
+        "status": "COMPLETED",
+        "icon": "Droplets"
+      },
+      {
+        "stage": 4,
+        "title": "Processing & Moisture Control",
+        "location": "KVIC Certified Processing Unit, Warangal",
+        "entity": "KVIC Certified Processing Unit",
+        "date": "2026-09-19",
+        "description": "Laboratory analyzed: Moisture 18%, HMF 14 mg/kg, Purity 98.9%. No adulterants detected.",
+        "status": "COMPLETED",
+        "icon": "CheckCircle"
+      },
+      {
+        "stage": 5,
+        "title": "Packaging & QR Generation",
+        "location": "KVIC Certified Processing Unit, Warangal",
+        "entity": "Honey Chain Packaging Facility",
+        "date": "2026-09-20",
+        "description": "Hermetically sealed food-grade glass jars stamped with cryptographic QR code.",
+        "status": "COMPLETED",
+        "icon": "QrCode"
+      },
+      {
+        "stage": 6,
+        "title": "Blockchain Immutable Record",
+        "location": "EVM Amoy Testnet",
+        "entity": "HoneyBatchRegistry Contract (0x892a...278C)",
+        "date": "2026-09-20",
+        "description": "Canonical SHA-256 hash committed to block #19841890. Hash: 0x79dbe230dd9d8bb5...",
+        "status": "COMPLETED",
+        "icon": "ShieldCheck"
+      },
+      {
+        "stage": 7,
+        "title": "Consumer Verification",
+        "location": "Consumer Verification Portal",
+        "entity": "Verified Consumer Node",
+        "date": "Instant Live Check",
+        "description": "Cryptographic hash match confirmed on decentralized ledger. 100% Genuine Certified Honey.",
+        "status": "VERIFIED",
+        "icon": "Sparkles"
+      }
+    ],
+    "HC-2026-0003": [
+      {
+        "stage": 1,
+        "title": "Bee Farm Registration",
+        "location": "Palampur Slopes, Kangra, Himachal Pradesh, India",
+        "entity": "Sunita Devi (Kangra Mountain Bee Collective)",
+        "date": "2026-02-10",
+        "description": "Smart hive registered with tamper-resistant IoT monitoring unit and KVIC beekeeper authorization.",
+        "status": "COMPLETED",
+        "icon": "Home"
+      },
+      {
+        "stage": 2,
+        "title": "Hive Nectar Ripening",
+        "location": "H-004 Apiary Zone",
+        "entity": "Apis cerana indica colony",
+        "date": "2026-09-01 to 2026-09-10",
+        "description": "Continuous real-time telemetry verified brood temperature stability (31-34°C) and comb sealing.",
+        "status": "COMPLETED",
+        "icon": "Cpu"
+      },
+      {
+        "stage": 3,
+        "title": "Sustainable Honey Harvest",
+        "location": "Palampur Slopes, Kangra, Himachal Pradesh, India",
+        "entity": "Sunita Devi",
+        "date": "2026-09-10",
+        "description": "Gentle extraction of 15 kg ripe honey leaving brood reserves intact.",
+        "status": "COMPLETED",
+        "icon": "Droplets"
+      },
+      {
+        "stage": 4,
+        "title": "Processing & Moisture Control",
+        "location": "KVIC Himalayan Bio-Center, Palampur",
+        "entity": "KVIC Certified Processing Unit",
+        "date": "2026-09-11",
+        "description": "Laboratory analyzed: Moisture 16.8%, HMF 9 mg/kg, Purity 99.8%. No adulterants detected.",
+        "status": "COMPLETED",
+        "icon": "CheckCircle"
+      },
+      {
+        "stage": 5,
+        "title": "Packaging & QR Generation",
+        "location": "KVIC Himalayan Bio-Center, Palampur",
+        "entity": "Honey Chain Packaging Facility",
+        "date": "2026-09-12",
+        "description": "Hermetically sealed food-grade glass jars stamped with cryptographic QR code.",
+        "status": "COMPLETED",
+        "icon": "QrCode"
+      },
+      {
+        "stage": 6,
+        "title": "Blockchain Immutable Record",
+        "location": "EVM Amoy Testnet",
+        "entity": "HoneyBatchRegistry Contract (0x892a...278C)",
+        "date": "2026-09-12",
+        "description": "Canonical SHA-256 hash committed to block #19840912. Hash: 0xc7a61682895aee72...",
+        "status": "COMPLETED",
+        "icon": "ShieldCheck"
+      },
+      {
+        "stage": 7,
+        "title": "Consumer Verification",
+        "location": "Consumer Verification Portal",
+        "entity": "Verified Consumer Node",
+        "date": "Instant Live Check",
+        "description": "Cryptographic hash match confirmed on decentralized ledger. 100% Genuine Certified Honey.",
+        "status": "VERIFIED",
+        "icon": "Sparkles"
+      }
+    ],
+    "HC-2026-0004": [
+      {
+        "stage": 1,
+        "title": "Bee Farm Registration",
+        "location": "Warangal, Telangana, India",
+        "entity": "Ramesh Patel (Warangal Honey Farmers Producer Co-op)",
+        "date": "2026-02-10",
+        "description": "Smart hive registered with tamper-resistant IoT monitoring unit and KVIC beekeeper code HC-BK-042.",
+        "status": "COMPLETED",
+        "icon": "Home"
+      },
+      {
+        "stage": 2,
+        "title": "Hive Nectar Ripening",
+        "location": "H-001 Apiary Zone",
+        "entity": "Apis cerana indica colony",
+        "date": "2026-09-24 - Maturation Cycle",
+        "description": "Continuous real-time telemetry verified brood temperature stability (31-34°C) and comb sealing.",
+        "status": "COMPLETED",
+        "icon": "Cpu"
+      },
+      {
+        "stage": 3,
+        "title": "Sustainable Honey Harvest",
+        "location": "Warangal, Telangana, India",
+        "entity": "Ramesh Patel",
+        "date": "2026-09-24",
+        "description": "Gentle extraction of 25 kg ripe honey leaving brood reserves intact.",
+        "status": "COMPLETED",
+        "icon": "Droplets"
+      },
+      {
+        "stage": 4,
+        "title": "Processing & Moisture Control",
+        "location": "KVIC Certified Regional Processing Center, Warangal",
+        "entity": "KVIC Certified Processing Unit",
+        "date": "2026-09-24",
+        "description": "Laboratory analyzed: Moisture 17.4%, HMF 11 mg/kg, Purity 99.5%. No adulterants detected.",
+        "status": "COMPLETED",
+        "icon": "CheckCircle"
+      },
+      {
+        "stage": 5,
+        "title": "Packaging & QR Generation",
+        "location": "KVIC Certified Regional Processing Center, Warangal",
+        "entity": "Honey Chain Packaging Facility",
+        "date": "2026-09-24",
+        "description": "Hermetically sealed food-grade glass jars stamped with cryptographic QR code.",
+        "status": "COMPLETED",
+        "icon": "QrCode"
+      },
+      {
+        "stage": 6,
+        "title": "Blockchain Immutable Record",
+        "location": "EVM Amoy Testnet",
+        "entity": "HoneyBatchRegistry Contract (0x892a...278C)",
+        "date": "2026-09-24",
+        "description": "Canonical SHA-256 hash committed to block #19842256. Hash: 0xb3281555defae0b9...",
+        "status": "COMPLETED",
+        "icon": "ShieldCheck"
+      },
+      {
+        "stage": 7,
+        "title": "Consumer Verification",
+        "location": "Consumer Verification Portal",
+        "entity": "Consumer Node",
+        "date": "Instant Live Check",
+        "description": "Cryptographic hash match confirmed on decentralized ledger. 100% Genuine Certified Honey.",
+        "status": "VERIFIED",
+        "icon": "Sparkles"
+      }
+    ]
+  },
+  "ai_predictions": {
+    "h-01": {
+      "hive_id": "h-01",
+      "health_score": 87,
+      "status": "Healthy",
+      "disease_risk_percentage": 12,
+      "disease_risk_label": "LOW",
+      "disease_explanation": "Current sensor patterns do not indicate significant abnormal conditions.",
+      "expected_next_harvest_kg": 8.4,
+      "production_trend": "Increasing",
+      "confidence": 0.92,
+      "recommendations": [
+        "Maintain current hive conditions.",
+        "Monitor humidity during high-temperature periods.",
+        "Inspect Hive H-004 due to unusual activity."
+      ]
+    },
+    "h-02": {
+      "hive_id": "h-02",
+      "health_score": 91,
+      "status": "Healthy",
+      "disease_risk_percentage": 8,
+      "disease_risk_label": "LOW",
+      "disease_explanation": "Optimal brood thermoregulation observed with rapid nectar accumulation.",
+      "expected_next_harvest_kg": 10.5,
+      "production_trend": "Increasing",
+      "confidence": 0.94,
+      "recommendations": [
+        "Honey super is 84% capped. Schedule extraction super placement within 5 days.",
+        "Maintain current apiary floral forage pathways."
+      ]
+    },
+    "h-03": {
+      "hive_id": "h-03",
+      "health_score": 64,
+      "status": "Warning",
+      "disease_risk_percentage": 38,
+      "disease_risk_label": "MEDIUM",
+      "disease_explanation": "Internal hive temperature elevated above 35.5°C with high relative humidity.",
+      "expected_next_harvest_kg": 4.8,
+      "production_trend": "Stagnant",
+      "confidence": 0.86,
+      "recommendations": [
+        "Ventilation check required: Ensure entrance reducer is cleared.",
+        "Provide shaded canopy to mitigate direct midday sun exposure.",
+        "Monitor for chalkbrood signs due to elevated dampness."
+      ]
+    },
+    "h-1790156251494": {
+      "hive_id": "h-1790156251494",
+      "health_score": 85,
+      "status": "Healthy",
+      "disease_risk_percentage": 14,
+      "disease_risk_label": "LOW",
+      "disease_explanation": "Colony showing stable temperature and consistent foraging activity.",
+      "expected_next_harvest_kg": 7.8,
+      "production_trend": "Increasing",
+      "confidence": 0.9,
+      "recommendations": [
+        "Maintain current hive placement and inspect queen laying pattern weekly.",
+        "Ensure fresh water source within 50 meters of apiary."
+      ]
+    }
+  },
+  "alerts": [
+    {
+      "id": "alt-01",
+      "hive_id": "h-03",
+      "hive_code": "H-003",
+      "type": "HIGH_TEMPERATURE",
+      "severity": "WARNING",
+      "message": "Hive internal temperature reached 35.8°C (Threshold: 35.0°C)",
+      "recommended_action": "Inspect hive ventilation and provide shade canopy.",
+      "timestamp": "2026-09-22T12:46:04.340Z",
+      "is_resolved": false
+    },
+    {
+      "id": "alt-02",
+      "hive_id": "h-03",
+      "hive_code": "H-003",
+      "type": "HIGH_HUMIDITY",
+      "severity": "WARNING",
+      "message": "Colony humidity spiked to 76.5% during twilight hours.",
+      "recommended_action": "Check bottom board drainage to prevent moisture accumulation.",
+      "timestamp": "2026-09-22T11:51:04.340Z",
+      "is_resolved": false
+    },
+    {
+      "id": "alt-03",
+      "hive_id": "h-01",
+      "hive_code": "H-001",
+      "type": "HARVEST_READY",
+      "severity": "INFO",
+      "message": "Colony weight reached 38.7 kg. AI prediction indicates 8.4 kg harvestable yield.",
+      "recommended_action": "Review supers for capping and prepare extraction equipment.",
+      "timestamp": "2026-09-22T09:21:04.340Z",
+      "is_resolved": true
+    }
+  ]
+}
